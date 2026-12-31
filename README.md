@@ -2,7 +2,7 @@
 
 **Phase 0 · Research protocol and repository scaffold.** Setup, configuration checks and lint are available. No datasets, predictions, measured results or manuscript have been produced. Later-stage commands stop with an explanation until their implementations land.
 
-[Method and equations](docs/METHOD.md) · [Experiment plan](docs/EXPERIMENTS.md) · [Reproduction guide](docs/REPRODUCE.md) · [Data protocol](data/README.md)
+[Project website](https://shirmtry.github.io/ha-rag/) · [Tiếng Việt](https://shirmtry.github.io/ha-rag/?lang=vi) · [Method and equations](docs/METHOD.md) · [Experiment plan](docs/EXPERIMENTS.md) · [Reproduction guide](docs/REPRODUCE.md) · [Data protocol](data/README.md)
 
 ## Abstract
 
