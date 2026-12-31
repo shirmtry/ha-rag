@@ -1,0 +1,3 @@
+extends: default.yaml
+systems:
+  bm25: {retrieval: bm25, fusion: none, depth: none, alpha: none}

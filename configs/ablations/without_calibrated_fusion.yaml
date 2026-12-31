@@ -1,0 +1,3 @@
+extends: ../default.yaml
+systems:
+  wo_calibrated_fusion: {retrieval: hybrid, fusion: zscore, depth: adaptive, alpha: fixed}

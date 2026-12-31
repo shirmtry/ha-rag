@@ -1,0 +1,4 @@
+extends: default.yaml
+systems:
+  ha_rag: {retrieval: hybrid, fusion: calibrated, depth: adaptive, alpha: adaptive}
+  random: {retrieval: hybrid, fusion: calibrated, depth: random, alpha: random}

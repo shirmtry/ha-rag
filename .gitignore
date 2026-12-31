@@ -1,0 +1,44 @@
+# Local environments, caches and build files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.coverage
+*.egg-info/
+build/
+dist/
+.cache/
+.env
+.env.*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Keep empty directories in a clean checkout. Never commit QA corpora or model weights.
+/data/raw/*
+!/data/raw/.gitkeep
+/data/processed/*
+!/data/processed/.gitkeep
+*.safetensors
+*.onnx
+*.ckpt
+*.pt
+*.pth
+*.faiss
+
+# Keep experiment records, tables, figures and the final paper PDF trackable.
+/paper/*.aux
+/paper/*.bbl
+/paper/*.blg
+/paper/*.fdb_latexmk
+/paper/*.fls
+/paper/*.log
+/paper/*.out
+/paper/*.synctex.gz
+/paper/*.toc
+/paper/sections/*.aux

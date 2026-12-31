@@ -1,0 +1,3 @@
+extends: default.yaml
+systems:
+  dense: {retrieval: dense, fusion: none, depth: none, alpha: none}

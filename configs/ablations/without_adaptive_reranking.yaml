@@ -1,0 +1,3 @@
+extends: ../default.yaml
+systems:
+  wo_adaptive_reranking: {retrieval: hybrid, fusion: calibrated, depth: fixed, alpha: adaptive}

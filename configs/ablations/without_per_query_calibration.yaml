@@ -1,0 +1,9 @@
+extends: ../default.yaml
+datasets: [nq]
+systems:
+  wo_per_query_calibration:
+    retrieval: hybrid
+    fusion: calibrated
+    depth: adaptive
+    alpha: adaptive
+    retriever_scope: pooled_dev

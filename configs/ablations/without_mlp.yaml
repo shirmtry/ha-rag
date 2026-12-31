@@ -1,0 +1,4 @@
+extends: ../default.yaml
+datasets: [nq]
+systems:
+  wo_mlp: {retrieval: hybrid, fusion: calibrated, depth: dev_constant, alpha: fixed}

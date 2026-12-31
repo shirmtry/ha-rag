@@ -1,0 +1,97 @@
+# Experiment plan. System files override only the choices listed under each system.
+schema_version: 1
+seeds: [42, 43, 44]
+data:
+  sample_seed: 42
+  raw: data/raw
+  processed: data/processed
+  datasets:
+    nq: {dev: 500, test: 2000}
+    triviaqa: {dev: 500, test: 2000}
+    hotpotqa: {dev: 500, test: 1000}
+    squad_v2: {dev: 500, test: 2000}
+  dev_partitions: {fit: 300, select: 100, calibrate: 100}
+  primary: nq
+  split_unit: question_id
+
+runtime:
+  device: auto
+  deterministic: true
+  dtype: float32
+  query_batch_size: 1
+  output_dir: results/all_runs
+  record_failures: true
+
+retrieval:
+  candidate_depth_per_retriever: 100
+  bm25: {backend: rank_bm25, k1: 1.5, b: 0.75, epsilon: 0.25}
+  dense:
+    model: intfloat/e5-small-v2
+    revision: ffb93f3bd4047442299a41ebb6fa998a38507c52
+    index: IndexFlatIP
+    pooling: masked_mean
+    l2_normalize: true
+    query_prefix: 'query: '
+    passage_prefix: 'passage: '
+    max_tokens: 512
+  rrf_k: 60
+  weight_grid: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+  tie_break: passage_id
+
+reranker:
+  model: cross-encoder/ms-marco-MiniLM-L-6-v2
+  revision: 233902d25c440f23af6f7d6e94d2946bac0bee0a
+  max_tokens: 512
+  depths: [5, 10, 20]
+  fixed_depth: 20
+  constraint_metric: recall_at_10
+
+adaptive:
+  features: [length, token_entropy, entity_count, question_type]
+  ner_model: dslim/distilbert-NER
+  ner_revision: dfa2838a127384aabb82ed7719e16dab84c42a2a
+  type_classifier: interrogative_tree
+  hidden_units: [32, 16]
+  activation: relu
+  optimizer: adamw
+  learning_rate: 0.001
+  weight_decay: 0.01
+  epochs: 40
+  batch_size: 32
+  dual_step: 0.1
+
+calibration:
+  retriever_scope: per_query
+  fit_split: fit
+  reader_fit_split: calibrate
+  temperature_bounds: [0.05, 20.0]
+  epsilon: 1.0e-8
+
+reader:
+  model: google/flan-t5-base
+  revision: 7bcac572ce56db69c1ea7c8af255c5d7c9672fc2
+  cpu_fallback:
+    model: google/flan-t5-small
+    revision: 0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab
+  passages: 3
+  max_input_tokens: 512
+  max_new_tokens: 32
+  do_sample: false
+  num_beams: 1
+
+metrics:
+  retrieval: [recall_at_5, recall_at_10, recall_at_20, ndcg_at_10, mrr]
+  qa: [em, f1, answer_containment]
+  efficiency: [latency_p50_ms, latency_p95_ms, peak_gpu_mb, cross_encoder_calls]
+  calibration: [ece]
+  ece_bins: 15
+  primary: f1
+  bootstrap: {resamples: 1000, confidence: 0.95, seed: 42, paired: true}
+
+analysis:
+  dataset: nq
+  split: dev
+  sample_seed: 42
+  error_sample_size: 200
+  case_studies: 10
+  figure_dpi: 300

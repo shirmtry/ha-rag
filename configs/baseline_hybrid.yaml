@@ -1,0 +1,4 @@
+extends: default.yaml
+systems:
+  hybrid_rrf: {retrieval: hybrid, fusion: rrf, depth: none, alpha: none}
+  hybrid_weighted: {retrieval: hybrid, fusion: zscore, depth: none, alpha: fixed}

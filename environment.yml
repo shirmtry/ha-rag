@@ -1,0 +1,9 @@
+name: ha-rag
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11.14
+  - pip=25.3
+  - pip:
+      - -r requirements.txt
